@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Un detalle para ti 🌻</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #d9b4a8; /* fondo cálido */
+      font-family: 'Quicksand', sans-serif;
+      padding: 12px;
+    }
+
+    /* Tarjeta con apariencia de celular */
+    .phone-card {
+      max-width: 400px;
+      width: 100%;
+      background: #fef8f5;
+      border-radius: 44px;
+      box-shadow: 0 30px 50px -12px rgba(90, 40, 30, 0.5), 0 0 0 2px #f0d6cc inset;
+      padding: 2rem 1.6rem 2.2rem;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #fae2d8;
+      backdrop-filter: blur(2px);
+    }
+
+    /* pequeña "notch" simulando celular */
+    .phone-card::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 22px;
+      background: #1f1a18;
+      border-radius: 40px;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #713f33;
+      margin-bottom: 0.8rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      letter-spacing: -0.3px;
+    }
+    h1 span {
+      background: #f7e3db;
+      padding: 0.1rem 1rem;
+      border-radius: 60px;
+      font-size: 1.6rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 1.2rem 0 0.8rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #5d3d36;
+      font-size: 1.1rem;
+      letter-spacing: 0.2px;
+    }
+
+    input {
+      padding: 16px 18px;
+      border: 2px solid #ecd3c9;
+      border-radius: 60px;
+      font-size: 1rem;
+      background: white;
+      outline: none;
+      transition: 0.2s;
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+      color: #3d2a24;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    input:focus {
+      border-color: #c79584;
+      box-shadow: 0 0 0 4px rgba(199, 149, 132, 0.2);
+      transform: scale(1.01);
+    }
+
+    .btn {
+      background: #caa190;
+      border: none;
+      padding: 15px 22px;
+      border-radius: 60px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 8px 18px rgba(160, 100, 80, 0.2);
+      letter-spacing: 0.5px;
+      width: fit-content;
+      margin: 6px auto 0;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .btn:hover {
+      background: #b58b7a;
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 12px 22px rgba(140, 80, 60, 0.25);
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .mensaje-error {
+      background: #ffe1dc;
+      padding: 12px 14px;
+      border-radius: 40px;
+      color: #a1443a;
+      font-weight: 600;
+      margin: 12px 0 4px;
+      display: none;
+      font-size: 0.98rem;
+      border-left: 6px solid #c25b4a;
+      text-align: center;
+    }
+
+    .mensaje-exito {
+      background: #e3f0e6;
+      padding: 12px 14px;
+      border-radius: 40px;
+      color: #1c6b44;
+      font-weight: 600;
+      margin: 12px 0 4px;
+      display: none;
+      font-size: 0.98rem;
+      border-left: 6px solid #2f8f5e;
+      text-align: center;
+    }
+
+    /* Pantalla de inicio */
+    #step0 {
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+    #step0 p {
+      color: #5d3d36;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+    }
+
+    /* Contenido sorpresa */
+    .sorpresa {
+      display: none;
+      margin-top: 20px;
+      padding: 6px 0 8px;
+      animation: aparecerSuave 0.7s ease forwards;
+    }
+    @keyframes aparecerSuave {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .sorpresa .flores {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      margin-bottom: 4px;
+      letter-spacing: 5px;
+    }
+
+    .sorpresa h2 {
+      color: #6f3f33;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 4px 0 8px;
+      background: linear-gradient(135deg, #ac5f4b, #854e3d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .mensaje-dia {
+      background: #fcf3ee;
+      padding: 18px 18px 14px;
+      border-radius: 36px;
+      text-align: left;
+      box-shadow: 0 6px 14px rgba(150, 90, 70, 0.06);
+      border: 1px solid #fadfd6;
+      color: #3f2a27;
+      font-weight: 500;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .mensaje-dia p {
+      margin: 10px 0;
+    }
+    .ramito {
+      font-size: 2.6rem;
+      margin: 4px 0 2px;
+      background: #fceee9;
+      padding: 10px 0;
+      border-radius: 80px;
+      text-align: center;
+    }
+    .nota { 
+      font-size: 0.85rem; 
+      color: #876b63; 
+      margin-top: 14px; 
+      font-weight: 600; 
+      opacity: 0.75;
+      text-align: center;
+    }
+
+    .separador {
+      height: 2px;
+      background: linear-gradient(to right, transparent, #eccfc5, transparent);
+      margin: 18px 0 10px;
+    }
+
+    .oculto { display: none !important; }
+
+    /* botón whatsapp */
+    .btn-wsp {
+      background: #25D366;
+      border: none;
+      padding: 14px 26px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.3);
+      letter-spacing: 0.5px;
+      width: fit-content;
+      margin: 18px auto 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Quicksand', sans-serif;
+      text-decoration: none;
+    }
+    .btn-wsp:hover {
+      background: #1fad57;
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 12px 24px rgba(37, 211, 102, 0.4);
+    }
+    .btn-wsp:active { transform: scale(0.96); }
+
+    .flex-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 420px) {
+      .phone-card { padding: 1.6rem 1.2rem 1.8rem; }
+      h1 { font-size: 1.6rem; }
+      .sorpresa h2 { font-size: 1.7rem; }
+      .btn { padding: 14px 18px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-card" id="appCard">
+  <h1><span>🌻</span> Un detalle <span>✨</span></h1>
+
+  <!-- PASO 0: Inicio -->
+  <div id="step0">
+    <p>Tengo un mensaje especial para ti 🌟</p>
+    <button class="btn" id="btnIniciar">Abrir Detalle 🎁</button>
+  </div>
+
+  <!-- PASO 1: validar "VILMA" -->
+  <div id="step1" class="oculto">
+    <div class="input-group">
+      <label for="nombreVilmaInput">✍️ Escribe tu primer nombre</label>
+      <input type="text" id="nombreVilmaInput" placeholder="" autocomplete="off">
+      <button class="btn" id="btnValidarVilma">Validar ✨</button>
+    </div>
+    <div id="errorVilma" class="mensaje-error">⚠️ Escribe correctamente tu nombre</div>
+    <div id="exitoVilma" class="mensaje-exito">✅ ¡Perfecto! Ahora la siguiente pregunta...</div>
+  </div>
+
+  <!-- PASO 2: Pregunta "¿Sabes mi primer nombre?" -->
+  <div id="step2" class="oculto">
+    <div class="separador"></div>
+    <div class="input-group">
+      <label for="nombreNelvinInput">🤔 ¿Sabes cuál es mi primer nombre?</label>
+      <input type="text" id="nombreNelvinInput" placeholder="" autocomplete="off">
+      <button class="btn" id="btnValidarNelvin">Responder ✨</button>
+    </div>
+    <div id="errorNelvin" class="mensaje-error">😱 ¡Oye! ¿Cómo no vas a saber mi nombre? JAJA</div>
+    <div id="exitoNelvin" class="mensaje-exito">🎉 ¡Correcto! Buena memoria.</div>
+  </div>
+
+  <!-- SORPRESA FINAL -->
+  <div id="sorpresaFinal" class="sorpresa">
+    <div class="flores">🌻✨🌸🌱</div>
+    <h2>¡Hola, Vilma!</h2>
+    <div class="mensaje-dia">
+      <p>Como no tienes novio, hoy quizá no hubo alguien que te enviara un mensajito O DETALLE.. o tal vez sí, quién sabe. 😅</p>
+      <p>Pero de todas formas, yo quería escribirte para agradecerte por el tiempo que compartes conmigo en las llamadas y por preocuparte en hacerme sentir mejor cuando lo necesito POR EL MOMENTO. Es un detalle que valoro mucho.</p>
+      <p>Hoy empieza un nuevo mes, agosto, una nueva oportunidad para seguir creciendo y cumplir metas. De corazón espero que te vaya muy bien en todo lo que te propongas. Confía en ti, porque sé que puedes lograr grandes cosas.</p>
+      <p>Que este mes esté lleno de alegrías, tranquilidad y muchas bendiciones para ti.</p>
+      <div class="ramito">💐🌻🌷✨</div>
+      <p style="margin-top:10px; font-weight:700; text-align:center; font-size:1.05rem; color:#b34f3a;">¡Te deseo lo mejor, Vilma! 🌻✨</p>
+    </div>
+
+    <!-- Botón responder → WhatsApp -->
+    <div class="flex-center">
+      <a href="https://wa.me/51927191084?text=Nelvin,%20gracias%20por%20el%20detalle" 
+         target="_blank" 
+         class="btn-wsp" 
+         id="btnWhatsapp">
+         <span style="font-size:1.7rem; line-height:1;">💬</span> Responder
+      </a>
+    </div>
+
+    <div class="nota">✨ Con mucho aprecio para ti.</div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const step0 = document.getElementById('step0');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const sorpresa = document.getElementById('sorpresaFinal');
+
+    const btnIniciar = document.getElementById('btnIniciar');
+
+    const inputVilma = document.getElementById('nombreVilmaInput');
+    const btnVilma = document.getElementById('btnValidarVilma');
+    const errorVilma = document.getElementById('errorVilma');
+    const exitoVilma = document.getElementById('exitoVilma');
+
+    const inputNelvin = document.getElementById('nombreNelvinInput');
+    const btnNelvin = document.getElementById('btnValidarNelvin');
+    const errorNelvin = document.getElementById('errorNelvin');
+    const exitoNelvin = document.getElementById('exitoNelvin');
+
+    let paso1Ok = false;
+
+    // Transición inicial
+    btnIniciar.addEventListener('click', () => {
+      step0.style.display = 'none';
+      step1.classList.remove('oculto');
+      step1.style.display = 'block';
+      inputVilma.focus();
+    });
+
+    function resetMensajesStep1() {
+      errorVilma.style.display = 'none';
+      exitoVilma.style.display = 'none';
+    }
+    function resetMensajesStep2() {
+      errorNelvin.style.display = 'none';
+      exitoNelvin.style.display = 'none';
+    }
+
+    // -------- PASO 1: validar VILMA --------
+    function validarVilma() {
+      const valor = inputVilma.value.trim().toUpperCase();
+      resetMensajesStep1();
+
+      if (valor === 'VILMA') {
+        exitoVilma.style.display = 'block';
+        errorVilma.style.display = 'none';
+        paso1Ok = true;
+        document.querySelector('#step1 .input-group').style.display = 'none';
+        step2.classList.remove('oculto');
+        step2.style.display = 'block';
+        inputNelvin.focus();
+      } else {
+        errorVilma.style.display = 'block';
+        exitoVilma.style.display = 'none';
+        paso1Ok = false;
+        step2.classList.add('oculto');
+        step2.style.display = 'none';
+        sorpresa.style.display = 'none';
+        document.querySelector('#step1 .input-group').style.display = 'flex';
+        inputVilma.value = '';
+        inputVilma.focus();
+      }
+    }
+
+    btnVilma.addEventListener('click', validarVilma);
+    inputVilma.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); validarVilma(); }
+    });
+
+    // -------- PASO 2: validar NELVIN --------
+    function validarNelvin() {
+      if (!paso1Ok) {
+        resetMensajesStep2();
+        errorNelvin.style.display = 'block';
+        errorNelvin.textContent = '⚠️ Primero escribe tu primer nombre.';
+        return;
+      }
+      const valor = inputNelvin.value.trim().toUpperCase();
+      resetMensajesStep2();
+
+      if (valor === 'NELVIN') {
+        exitoNelvin.style.display = 'block';
+        errorNelvin.style.display = 'none';
+        document.querySelector('#step2 .input-group').style.display = 'none';
+        sorpresa.style.display = 'block';
+      } else {
+        errorNelvin.style.display = 'block';
+        exitoNelvin.style.display = 'none';
+        sorpresa.style.display = 'none';
+        document.querySelector('#step2 .input-group').style.display = 'flex';
+        inputNelvin.value = '';
+        inputNelvin.focus();
+      }
+    }
+
+    btnNelvin.addEventListener('click', validarNelvin);
+    inputNelvin.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); validarNelvin(); }
+    });
+
+    // Inicialización
+    step1.classList.add('oculto');
+    step1.style.display = 'none';
+    step2.classList.add('oculto');
+    step2.style.display = 'none';
+    sorpresa.style.display = 'none';
+    resetMensajesStep1();
+    resetMensajesStep2();
+  })();
+</script>
+</body>
+</html>
